@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/user.php
+method: GET
+body:
+  type: json
+  content: '{"resident_id": 3}'
+order: 6000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/signature.php?petition_id=1
+method: DELETE
+queryParams:
+  petition_id: "1"
+body:
+  type: json
+  content: '{"petition_id": 1}'
+order: 15000

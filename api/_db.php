@@ -1,0 +1,54 @@
+<?php
+// Helper: database connection, session, CORS and JSON helpers. Never called directly.
+
+session_start();
+
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: http://localhost:5173');   // React dev server; change if your port differs
+header('Access-Control-Allow-Credentials: true');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Database connection settings
+$host = "localhost";
+$dbname = "petisyontanaw_db";
+$dbuser = "root";
+$dbpass = "";
+
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $dbuser,
+        $dbpass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]
+    );
+} catch (PDOException $e) {
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "Database connection failed."]);
+    exit;
+}
+
+// ---------- JSON helpers used by every endpoint ----------
+function respond($data, int $code = 200): void
+{
+    http_response_code($code);
+    echo json_encode($data);
+    exit;
+}
+
+function fail(string $message, int $code): void
+{
+    respond(["success" => false, "message" => $message], $code);
+}
+
+function body(): array
+{
+    return json_decode(file_get_contents('php://input'), true) ?? [];
+}

@@ -17,9 +17,10 @@ Some residents use paper to collect signatures when they want the barangay to so
 
 | Resource | Fields |
 |---|---|
-| Petitions | id, resident_id, title, description, location, signature_threshold, status, created_at |
+| Users (login) | id, full_name, username, email, password_hash, role (`secretary`/`resident`), is_verified (0 = pending, 1 = approved), last_login, created_at |
+| Petitions | id, resident_id, title, description, location, signature_threshold, status (`open`/`forwarded`/`under_review`/`approved`/`rejected`/`completed`), created_at |
 | Signatures | id, petition_id, resident_id, signed_at |
-| Status Updates | id, petition_id, secretary_id, status, message, created_at |
+| Status Updates | id, petition_id, secretary_id, status (`forwarded`/`under_review`/`approved`/`rejected`/`completed`), message, created_at |
 
 ### Key feature
 
@@ -27,10 +28,13 @@ Each verified resident can only sign a petition once. When a petition gets enoug
 
 ### Rules (who can do what)
 
-- Only the barangay secretary can approve resident accounts and post petition updates.
-- Residents must have verified accounts before they can sign a petition.
-- Each resident can only sign the same petition once.
-- Residents can create their own petitions and remove only their own signatures.
-- When a petition gets enough signatures, it will automatically be forwarded to the barangay council.
-- Users must log in before using the system.
-- The PHP API will check if users have permission before allowing them to do certain actions.
+1. Users must log in before using the system.
+2. New resident accounts start unverified (`is_verified = 0`). Only the barangay secretary can approve them.
+3. Only the barangay secretary can post petition updates.
+4. Only verified residents can create or sign petitions.
+5. Each resident can sign the same petition only once.
+6. Residents can remove only their own signatures.
+7. A signature cannot be removed once its petition is no longer `open` (forwarded, under review, approved, and so on).
+8. When a petition reaches its signature threshold, it is automatically forwarded to the barangay council (status becomes `forwarded`).
+9. The PHP API checks permissions before every action, not only React.
+

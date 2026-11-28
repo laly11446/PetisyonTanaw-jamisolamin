@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/status_update.php
+method: POST
+body:
+  type: json
+  content: '{"petition_id": 3, "status": "under_review", "message": "Testing as a resident"}'
+order: 7000
