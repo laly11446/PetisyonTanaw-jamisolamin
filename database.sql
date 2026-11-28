@@ -1,9 +1,11 @@
 -- PetisyonTanaw – Barangay Petitions
 -- Matches the real tables in phpMyAdmin (petisyontanaw_db) and the PHP API in api/.
--- Import in phpMyAdmin: click petisyontanaw_db first, then Import tab > choose this file > Go.
--- (No CREATE DATABASE or USE lines on purpose: the server picks the database for you.)
+-- Import in phpMyAdmin: Import tab > choose this file > Go.
 -- WARNING: this resets the 4 tables below (demo data only).
 -- All demo accounts use the password:  demo@123
+
+CREATE DATABASE IF NOT EXISTS petisyontanaw_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE petisyontanaw_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS status_updates;
@@ -42,7 +44,7 @@ CREATE TABLE petitions (
 CREATE TABLE signatures (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   petition_id INT NOT NULL,
-  resident_id INT NOT NULL,
+  resident_id INT NOT NULL,s
   signed_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY one_sign_per_petition (petition_id, resident_id),   -- DB safety net; PHP checks first
   FOREIGN KEY (petition_id) REFERENCES petitions(id) ON DELETE CASCADE,
@@ -64,7 +66,7 @@ CREATE TABLE status_updates (
 -- ---------- SAMPLE DATA ----------
 INSERT INTO users (id, full_name, username, email, password_hash, role, is_verified) VALUES
 (1, 'Barangay Secretary', 'secretary',  'secretary@petisyontanaw.com', '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'secretary', 1),
-(2, 'Lily Jamisolamin',   'lily',       'lily@example.com',            '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'resident',  1),
+(2, 'Joseph Gracia',      'joseph',       'joseph@example.com',            '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'resident',  1),
 (3, 'Unverified Resident','unverified', 'unverified@example.com',      '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'resident',  0),  -- should FAIL to sign or create
 (4, 'Maria Santos',       'maria',      'maria@example.com',           '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'resident',  1),
 (5, 'Juan Dela Cruz',     'juan',       'juan@example.com',            '$2y$10$HcaGa4fEM/AV/KeXxvL4Q.9TlOFz.PaJthV/BR3eSuZYDYnmOI4IW', 'resident',  1);
@@ -83,10 +85,4 @@ INSERT INTO signatures (petition_id, resident_id) VALUES
 INSERT INTO status_updates (petition_id, secretary_id, status, message) VALUES
 (2, 1, 'forwarded', 'Threshold reached. Petition forwarded to the Barangay Council.');
 
--- ---------- POSTMAN PROOF (not run on import) ----------
--- juan   POST signature.php {petition_id:1}   -> 201, 3/3, petition 1 becomes 'forwarded'   (key feature)
--- joseph   POST signature.php {petition_id:1}   -> 409 already signed                          (Rule 5)
--- unverified POST signature.php {petition_id:1} -> 403 account not verified                  (Rule 4)
--- maria  DELETE signature.php?petition_id=2   -> 409 locked, petition is no longer open     (Rule 7)
--- joseph  POST status_update.php               -> 403 secretary only                          (Rule 3)
--- joseph   GET  user.php                        -> 403 secretary only                          (Rule 2)
+                        (Rule 2)
