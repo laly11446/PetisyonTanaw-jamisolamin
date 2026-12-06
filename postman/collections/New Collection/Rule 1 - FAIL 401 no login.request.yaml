@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/login.php
+method: GET
+body:
+  type: json
+  content: "\r\n\r\n"
+order: 3000

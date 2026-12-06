@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/petitions.php
+method: POST
+body:
+  type: json
+  content: '{"title": "Fix the Barangay Basketball Court", "description": "The court has broken flooring and needs repair.", "location": "Barangay Court", "signature_threshold": 3}'
+order: 13000

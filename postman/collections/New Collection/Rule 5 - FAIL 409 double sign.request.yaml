@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/it304-3c-jamisolamin-lily/api/signature.php
+method: POST
+body:
+  type: json
+  content: '{"petition_id": 1}'
+order: 14000
