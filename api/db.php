@@ -13,14 +13,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Load config file
+// Load config file:
+// 1. ../../config.php (created automatically on staging/production server)
+// 2. config.local.php (local XAMPP development)
+// 3. config.php or environment variables (fallback)
+$serverConfig = __DIR__ . '/../../config.php';
 $localConfig = __DIR__ . '/config.local.php';
-$serverConfig = __DIR__ . '/config.php';
+$apiConfig = __DIR__ . '/config.php';
 
-if (file_exists($localConfig)) {
-    $config = require $localConfig;
-} elseif (file_exists($serverConfig)) {
+if (is_file($serverConfig)) {
     $config = require $serverConfig;
+} elseif (is_file($localConfig)) {
+    $config = require $localConfig;
+} elseif (is_file($apiConfig)) {
+    $config = require $apiConfig;
 } else {
     $config = [];
     $environmentKeys = [
@@ -43,7 +49,7 @@ if (file_exists($localConfig)) {
     if ($missingEnvironmentKeys) {
         respond([
             'success' => false,
-            'message' => 'Database configuration is missing. Provide api/config.php or set DB_HOST, DB_NAME, DB_USER, and DB_PASS on the server.',
+            'message' => 'Database configuration is missing. Provide ../../config.php, api/config.php, or set DB_HOST, DB_NAME, DB_USER, and DB_PASS on the server.',
         ], 500);
     }
 }
