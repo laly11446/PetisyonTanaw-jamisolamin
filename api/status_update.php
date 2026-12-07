@@ -3,7 +3,7 @@
 
 header("Content-Type: application/json");
 
-require DIR . '/db.php';
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/_auth.php';
 
 requireLogin();
