@@ -1,6 +1,6 @@
 <?php
 // Helper: who is logged in. Never called directly.
-require_once '_db.php';
+require DIR . '/db.php';
 
 function current_user(): ?array
 {

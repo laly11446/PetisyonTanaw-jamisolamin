@@ -4,9 +4,6 @@
 -- WARNING: this resets the 4 tables below (demo data only).
 -- All demo accounts use the password:  demo@123
 
-CREATE DATABASE IF NOT EXISTS petisyontanaw_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE petisyontanaw_db;
-
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS status_updates;
 DROP TABLE IF EXISTS signatures;
@@ -44,7 +41,7 @@ CREATE TABLE petitions (
 CREATE TABLE signatures (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   petition_id INT NOT NULL,
-  resident_id INT NOT NULL,s
+  resident_id INT NOT NULL,
   signed_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY one_sign_per_petition (petition_id, resident_id),   -- DB safety net; PHP checks first
   FOREIGN KEY (petition_id) REFERENCES petitions(id) ON DELETE CASCADE,

@@ -4,7 +4,7 @@
 session_start();
 
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: http://localhost:5173');   // React dev server; change if your port differs
+header('Access-Control-Allow-Origin: http://localhost:5173');
 header('Access-Control-Allow-Credentials: true');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
@@ -13,11 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Database connection settings
-$host = "localhost";
-$dbname = "petisyontanaw_db";
-$dbuser = "root";
-$dbpass = "";
+// Load config file
+$config = file_exists(__DIR__ . '/config.local.php')
+    ? require __DIR__ . '/config.local.php'
+    : require __DIR__ . '/config.php';
+
+$host = $config['db_host'];
+$dbname = $config['db_name'];
+$dbuser = $config['db_user'];
+$dbpass = $config['db_pass'];
 
 try {
     $pdo = new PDO(
