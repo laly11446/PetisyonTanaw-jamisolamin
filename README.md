@@ -2,7 +2,7 @@
 
 **Developer:** Lily Jamisolamin (BSIT-3C)
 
-### The problem in my own words
+### The problem in my own wordsgit
 
 Some residents use paper to collect signatures when they want the barangay to solve problems in their community, such as broken streetlights or the need for speed bumps. Sometimes, people sign more than once, and it is hard for the barangay to count the signatures correctly. PetisyonTanaw will make this process easier by allowing residents to create petitions and sign them online using verified accounts.
 
