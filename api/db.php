@@ -14,9 +14,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // Load config file
-$config = file_exists(__DIR__ . '/config.local.php')
-    ? require __DIR__ . '/config.local.php'
-    : require __DIR__ . '/config.php';
+$localConfig = __DIR__ . '/config.local.php';
+$serverConfig = __DIR__ . '/config.php';
+
+if (file_exists($localConfig)) {
+    $config = require $localConfig;
+} elseif (file_exists($serverConfig)) {
+    $config = require $serverConfig;
+} else {
+    $config = [];
+    $environmentKeys = [
+        'db_host' => 'DB_HOST',
+        'db_name' => 'DB_NAME',
+        'db_user' => 'DB_USER',
+        'db_pass' => 'DB_PASS',
+    ];
+    $missingEnvironmentKeys = [];
+
+    foreach ($environmentKeys as $configKey => $environmentKey) {
+        $value = getenv($environmentKey);
+        if ($value === false) {
+            $missingEnvironmentKeys[] = $environmentKey;
+        } else {
+            $config[$configKey] = $value;
+        }
+    }
+
+    if ($missingEnvironmentKeys) {
+        respond([
+            'success' => false,
+            'message' => 'Database configuration is missing. Provide api/config.php or set DB_HOST, DB_NAME, DB_USER, and DB_PASS on the server.',
+        ], 500);
+    }
+}
+
+if (!is_array($config)) {
+    respond(['success' => false, 'message' => 'Database configuration is invalid.'], 500);
+}
+
+foreach (['db_host', 'db_name', 'db_user', 'db_pass'] as $requiredKey) {
+    if (!array_key_exists($requiredKey, $config) || !is_string($config[$requiredKey])) {
+        respond(['success' => false, 'message' => 'Database configuration is invalid.'], 500);
+    }
+}
 
 $host = $config['db_host'];
 $dbname = $config['db_name'];
