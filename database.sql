@@ -81,5 +81,3 @@ INSERT INTO signatures (petition_id, resident_id) VALUES
 
 INSERT INTO status_updates (petition_id, secretary_id, status, message) VALUES
 (2, 1, 'forwarded', 'Threshold reached. Petition forwarded to the Barangay Council.');
-
-                        (Rule 2)
